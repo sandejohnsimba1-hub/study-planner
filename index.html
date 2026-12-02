@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study & Revision Session Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>Study & Revision Planner</h1>
+      <p>Organize units, prioritize topics by exam date & confidence, and run focused study blocks.</p>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card timer-card">
+      <h2>Focus Timer</h2>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-controls">
+        <button id="startBtn" class="btn primary">Start</button>
+        <button id="pauseBtn" class="btn">Pause</button>
+        <button id="resetBtn" class="btn">Reset</button>
+      </div>
+      <div class="preset-row">
+        <button class="chip" data-minutes="25">25m Focus</button>
+        <button class="chip" data-minutes="45">45m Deep Work</button>
+        <button class="chip" data-minutes="5">5m Break</button>
+      </div>
+    </section>
+
+    <section class="card form-card">
+      <h2>Add Revision Topic</h2>
+      <form id="topicForm">
+        <label>
+          Course / Unit Code
+          <input type="text" id="unitInput" placeholder="e.g., CSC 211" required />
+        </label>
+        <label>
+          Topic Name
+          <input type="text" id="topicInput" placeholder="e.g., Linked Lists & Pointers" required />
+        </label>
+        <div class="row">
+          <label>
+            Exam / Target Date
+            <input type="date" id="dateInput" required />
+          </label>
+          <label>
+            Confidence Level
+            <select id="confidenceInput">
+              <option value="1">Low (Needs Heavy Review)</option>
+              <option value="2" selected>Medium (Practice Needed)</option>
+              <option value="3">High (Quick Recap)</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn primary full">Add to Planner</button>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Priority Queue</h2>
+        <div class="filters">
+          <button id="sortBtn" class="btn small">Sort by Urgency</button>
+          <button id="clearDoneBtn" class="btn small danger">Clear Completed</button>
+        </div>
+      </div>
+      <p class="stats" id="statsText">0 topics total • 0 completed</p>
+      <ul id="topicList" class="topic-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
