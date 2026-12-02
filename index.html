@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Study &amp; Revision Session Planner | Academic Portal</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- Google Fonts for mature, modern typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,15 +26,15 @@
     </div>
   </nav>
 
-  <!-- Hero Section with Real Campus Image & Publisher Bio -->
+  <!-- Hero Section with Matching Backdrop & Publisher Bio -->
   <header class="hero-section">
-    <div class="hero-overlay"></div>
+    <div class="hero-backdrop" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-content">
         <div class="badge-tag">Academic Planning &amp; Productivity Tool</div>
         <h1>Study &amp; Revision Session Planner</h1>
         <p>Optimize your course units, prioritize critical exam topics based on deadlines and confidence level, and execute focused deep-work sessions.</p>
-        
+
         <div class="uni-selector-box">
           <label for="uniInput">Institution / University:</label>
           <div class="uni-input-wrapper">
@@ -48,7 +47,7 @@
       <!-- Publisher Profile Card -->
       <div class="profile-card">
         <div class="profile-header">
-          <img src="my_file_977e6b_original.jpg" alt="Madimwa John Sande" class="profile-img" />
+          <img src="publisher.jpg" alt="Madimwa John Sande" class="profile-img" />
           <div class="profile-info">
             <span class="role-tag">Publisher &amp; Author</span>
             <h3 class="profile-name">Madimwa John Sande</h3>
@@ -111,23 +110,23 @@
             <div class="timer-clock" id="timerDisplay">25:00</div>
           </div>
           <div class="timer-actions">
-            <button id="startBtn" class="btn btn-primary">
+            <button id="startBtn" class="btn btn-primary" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               Start
             </button>
-            <button id="pauseBtn" class="btn btn-secondary">
+            <button id="pauseBtn" class="btn btn-secondary" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
               Pause
             </button>
-            <button id="resetBtn" class="btn btn-outline">
+            <button id="resetBtn" class="btn btn-outline" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
               Reset
             </button>
           </div>
           <div class="timer-presets">
-            <button class="chip" data-minutes="25">25m Pomodoro</button>
-            <button class="chip" data-minutes="45">45m Deep Session</button>
-            <button class="chip" data-minutes="5">5m Break</button>
+            <button class="chip" data-minutes="25" type="button">25m Pomodoro</button>
+            <button class="chip" data-minutes="45" type="button">45m Deep Session</button>
+            <button class="chip" data-minutes="5" type="button">5m Break</button>
           </div>
         </section>
 
@@ -139,7 +138,7 @@
           </div>
           <form id="topicForm">
             <div class="form-group">
-              <label for="unitInput">Course / Unit Code</label>
+              <label for="unitCode">Course / Unit Code</label>
               <input type="text" id="unitCode" placeholder="e.g., CSC 211" required />
             </div>
             <div class="form-group">
@@ -180,11 +179,11 @@
               <select id="unitFilter" class="select-filter">
                 <option value="ALL">All Course Units</option>
               </select>
-              <button id="sortBtn" class="btn btn-outline btn-sm">
+              <button id="sortBtn" class="btn btn-outline btn-sm" type="button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
                 Sort Urgency
               </button>
-              <button id="clearDoneBtn" class="btn btn-outline btn-sm danger-text">
+              <button id="clearDoneBtn" class="btn btn-outline btn-sm danger-text" type="button">
                 Clear Completed
               </button>
             </div>

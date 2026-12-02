@@ -31,7 +31,7 @@
 body {
   font-family: var(--font-family);
   background-color: var(--bg);
-  background-image: 
+  background-image:
     radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
     radial-gradient(at 0% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
   background-attachment: fixed;
@@ -107,17 +107,30 @@ body {
   border-radius: 20px;
 }
 
-/* Hero Section with Blur/Real Campus Feel */
+/* Hero Section with Matching Dark Academic Backdrop */
 .hero-section {
   position: relative;
-  background-image: linear-gradient(rgba(15, 21, 36, 0.82), rgba(9, 13, 22, 0.96)), url('f3275715.jpg');
-  background-size: cover;
-  background-position: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b1324 0%, #111e38 55%, #090d16 100%);
   border-bottom: 1px solid var(--border);
-  padding: 4.5rem 0 3.5rem;
+  padding: 4rem 0 3.25rem;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 78% 35%, rgba(56, 189, 248, 0.16), transparent 42%),
+    radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.08), transparent 45%),
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 36px 36px, 36px 36px;
 }
 
 .hero-inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 3rem;
@@ -215,8 +228,8 @@ body {
 
 /* Publisher Profile Card */
 .profile-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(160deg, rgba(21, 30, 51, 0.95), rgba(13, 20, 36, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.22);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   box-shadow: var(--shadow-md);
@@ -232,11 +245,15 @@ body {
 }
 
 .profile-img {
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   object-fit: cover;
+  object-position: top center;
   border-radius: 50%;
   border: 2px solid var(--primary);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+  background-color: var(--surface-deep);
+  flex-shrink: 0;
 }
 
 .profile-info {
