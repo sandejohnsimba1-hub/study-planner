@@ -700,6 +700,14 @@ select:focus {
   flex-wrap: wrap;
 }
 
+.search-input {
+  width: 195px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+  background: var(--surface-deep);
+  border: 1px solid var(--border);
+}
+
 .select-filter {
   width: auto;
   padding: 0.4rem 0.75rem;
@@ -818,6 +826,24 @@ select:focus {
   border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
+.badge-urgent {
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.badge-soon {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--warning);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.badge-ontrack {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--primary);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
 .topic-actions {
   display: flex;
   gap: 0.45rem;
@@ -923,4 +949,45 @@ select:focus {
   border: 1px solid var(--border);
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
+}
+
+/* Printable Study Sheet View */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .navbar,
+  .workspace-sidebar,
+  .header-controls,
+  .topic-actions,
+  .uni-selector-box {
+    display: none !important;
+  }
+
+  .hero-section {
+    background: #ffffff !important;
+    padding: 1rem 0 !important;
+    border-bottom: 2px solid #000000 !important;
+  }
+
+  .hero-content h1,
+  .brand-text {
+    -webkit-text-fill-color: #000000 !important;
+    color: #000000 !important;
+  }
+
+  .app-workspace {
+    grid-template-columns: 1fr !important;
+  }
+
+  .card,
+  .topic-item,
+  .stat-card,
+  .profile-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
 }

@@ -1,14 +1,17 @@
 const TOPICS_KEY = "study_planner_topics_v3";
 const UNI_KEY = "study_planner_university_v3";
 const SESSIONS_KEY = "study_planner_sessions_v3";
+const LAST_SESSION_KEY = "study_planner_last_session_v1";
 const THEME_KEY = "study_planner_theme_v1";
 
 let topics = JSON.parse(localStorage.getItem(TOPICS_KEY)) || [];
 let sessionsCompleted = Number(localStorage.getItem(SESSIONS_KEY)) || 0;
+let lastSessionAt = localStorage.getItem(LAST_SESSION_KEY) || "";
 let defaultSeconds = 25 * 60;
 let remainingSeconds = defaultSeconds;
 let timerInterval = null;
 
+const printBtn = document.getElementById("printBtn");
 const themeToggleBtn = document.getElementById("themeToggleBtn");
 const themeIcon = document.getElementById("themeIcon");
 const themeLabel = document.getElementById("themeLabel");
@@ -34,13 +37,19 @@ const exportCsvBtn = document.getElementById("exportCsvBtn");
 const exportJsonBtn = document.getElementById("exportJsonBtn");
 const importJsonInput = document.getElementById("importJsonInput");
 
+const searchInput = document.getElementById("searchInput");
 const unitFilter = document.getElementById("unitFilter");
 const topicList = document.getElementById("topicList");
 const statsText = document.getElementById("statsText");
 const progressBar = document.getElementById("progressBar");
 const sessionsCount = document.getElementById("sessionsCount");
+const lastSessionText = document.getElementById("lastSessionText");
 const sortBtn = document.getElementById("sortBtn");
 const clearDoneBtn = document.getElementById("clearDoneBtn");
+
+printBtn.addEventListener("click", () => {
+  window.print();
+});
 
 function applyTheme(theme) {
   const active = theme === "light" ? "light" : "dark";
@@ -95,6 +104,9 @@ function renderTimer() {
 
 function renderSessions() {
   sessionsCount.textContent = String(sessionsCompleted);
+  lastSessionText.textContent = lastSessionAt
+    ? `Last completed: ${lastSessionAt}`
+    : "No sessions logged yet";
 }
 
 function startTimer() {
@@ -111,7 +123,9 @@ function startTimer() {
       clearInterval(timerInterval);
       timerInterval = null;
       sessionsCompleted += 1;
+      lastSessionAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       localStorage.setItem(SESSIONS_KEY, String(sessionsCompleted));
+      localStorage.setItem(LAST_SESSION_KEY, lastSessionAt);
       renderSessions();
       startBtn.innerHTML = `
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -165,6 +179,28 @@ function confidenceBadge(level) {
   return `<span class="badge badge-high">High Confidence</span>`;
 }
 
+function countdownBadge(dateStr, done) {
+  if (done) return `<span class="badge badge-high">Completed</span>`;
+  const [y, m, d] = dateStr.split("-").map(Number);
+  if (!y || !m || !d) return "";
+  const target = new Date(y, m - 1, d);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0) {
+    const overdue = Math.abs(diffDays);
+    return `<span class="badge badge-urgent">Overdue by ${overdue}d</span>`;
+  }
+  if (diffDays === 0) {
+    return `<span class="badge badge-urgent">Due Today</span>`;
+  }
+  if (diffDays <= 3) {
+    return `<span class="badge badge-soon">Due in ${diffDays}d</span>`;
+  }
+  return `<span class="badge badge-ontrack">${diffDays}d left</span>`;
+}
+
 function refreshUnitFilter() {
   const current = unitFilter.value;
   const units = [...new Set(topics.map((t) => t.unit))].sort();
@@ -192,10 +228,16 @@ function renderTopics() {
   topicList.innerHTML = "";
 
   const selectedUnit = unitFilter.value;
-  const visibleTopics =
-    selectedUnit === "ALL"
-      ? topics
-      : topics.filter((t) => t.unit === selectedUnit);
+  const query = searchInput.value.trim().toLowerCase();
+
+  const visibleTopics = topics.filter((t) => {
+    const matchesUnit = selectedUnit === "ALL" || t.unit === selectedUnit;
+    const matchesQuery =
+      !query ||
+      t.unit.toLowerCase().includes(query) ||
+      t.topic.toLowerCase().includes(query);
+    return matchesUnit && matchesQuery;
+  });
 
   if (visibleTopics.length === 0) {
     topicList.innerHTML = `
@@ -207,7 +249,7 @@ function renderTopics() {
           <line x1="16" y1="17" x2="8" y2="17"/>
           <polyline points="10 9 9 9 8 9"/>
         </svg>
-        <p>No revision topics registered yet. Enter course details to populate queue.</p>
+        <p>No revision topics match your current filter. Add a topic or clear your search.</p>
       </div>
     `;
     return;
@@ -223,6 +265,7 @@ function renderTopics() {
           <span class="topic-text">${item.topic}</span>
         </div>
         <div class="topic-tags-row">
+          ${countdownBadge(item.date, item.done)}
           ${confidenceBadge(item.confidence)}
           <span class="badge badge-date">Due: ${item.date}</span>
         </div>
@@ -258,6 +301,7 @@ topicForm.addEventListener("submit", (e) => {
 });
 
 unitFilter.addEventListener("change", renderTopics);
+searchInput.addEventListener("input", renderTopics);
 
 topicList.addEventListener("click", (e) => {
   const btn = e.target.closest("button");
@@ -322,6 +366,7 @@ exportJsonBtn.addEventListener("click", () => {
   const payload = {
     university: uniInput.value.trim() || "Moi University",
     sessionsCompleted,
+    lastSessionAt,
     topics,
     exportedAt: new Date().toISOString(),
   };
@@ -342,8 +387,12 @@ importJsonInput.addEventListener("change", (e) => {
       if (typeof data.sessionsCompleted === "number") {
         sessionsCompleted = data.sessionsCompleted;
         localStorage.setItem(SESSIONS_KEY, String(sessionsCompleted));
-        renderSessions();
       }
+      if (typeof data.lastSessionAt === "string") {
+        lastSessionAt = data.lastSessionAt;
+        localStorage.setItem(LAST_SESSION_KEY, lastSessionAt);
+      }
+      renderSessions();
       if (typeof data.university === "string" && data.university.trim()) {
         uniInput.value = data.university;
         applyUniversityName(data.university);

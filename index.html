@@ -25,6 +25,7 @@
       <div class="nav-meta">
         <span class="nav-date" id="navClock">December 2, 2026</span>
         <span class="nav-badge" id="navUniBadge">Moi University</span>
+        <button id="printBtn" class="btn btn-outline btn-sm" type="button">Print Sheet</button>
         <button id="themeToggleBtn" class="btn btn-outline btn-sm theme-btn" type="button" aria-label="Toggle color theme">
           <span id="themeIcon">☀️</span>
           <span id="themeLabel">Light Mode</span>
@@ -98,7 +99,7 @@
         <div class="stat-data">
           <span class="stat-title">Completed Focus Blocks</span>
           <span class="stat-number" id="sessionsCount">0</span>
-          <span class="stat-desc">Deep Work Sessions today</span>
+          <span class="stat-desc" id="lastSessionText">No sessions logged yet</span>
         </div>
       </div>
     </section>
@@ -197,6 +198,13 @@
               <p>Topics ranked and ordered by deadline urgency and review requirements</p>
             </div>
             <div class="header-controls">
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search unit or topic..."
+                aria-label="Search topics"
+              />
               <select id="unitFilter" class="select-filter" aria-label="Filter by course unit">
                 <option value="ALL">All Course Units</option>
               </select>
@@ -249,7 +257,7 @@
       <div class="container footer-bottom-inner">
         <p class="copyright">&copy; 2026 Madimwa John Sande. All rights reserved.</p>
         <div class="footer-meta-tags">
-          <span class="tag">Release v3.0.0</span>
+          <span class="tag">Release v3.1.0</span>
           <span class="tag">Moi University Academic Resource</span>
         </div>
       </div>
