@@ -1,0 +1,16 @@
+{
+  "name": "Study & Revision Session Planner",
+  "short_name": "StudyPlanner",
+  "description": "Academic revision, exam urgency prioritization, and deep work focus timer by Madimwa John Sande.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

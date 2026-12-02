@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1524" />
   <title>Study &amp; Revision Session Planner | Academic Portal</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <!-- Navigation bar -->
@@ -22,11 +25,15 @@
       <div class="nav-meta">
         <span class="nav-date" id="navClock">December 2, 2026</span>
         <span class="nav-badge" id="navUniBadge">Moi University</span>
+        <button id="themeToggleBtn" class="btn btn-outline btn-sm theme-btn" type="button" aria-label="Toggle color theme">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Light Mode</span>
+        </button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section with Matching Backdrop & Publisher Bio -->
+  <!-- Hero Section -->
   <header class="hero-section">
     <div class="hero-backdrop" aria-hidden="true"></div>
     <div class="container hero-inner">
@@ -165,6 +172,20 @@
             </button>
           </form>
         </section>
+
+        <!-- Backup & Export Card -->
+        <section class="card widget-card">
+          <div class="widget-header">
+            <span class="widget-tag">Data Portability</span>
+            <h2>Export &amp; Backup</h2>
+          </div>
+          <div class="backup-actions">
+            <button id="exportCsvBtn" class="btn btn-secondary" type="button">Export CSV</button>
+            <button id="exportJsonBtn" class="btn btn-outline" type="button">Backup JSON</button>
+            <label for="importJsonInput" class="btn btn-outline file-btn">Restore JSON</label>
+            <input type="file" id="importJsonInput" accept=".json" hidden />
+          </div>
+        </section>
       </div>
 
       <!-- Right Column: Priority Queue -->
@@ -176,7 +197,7 @@
               <p>Topics ranked and ordered by deadline urgency and review requirements</p>
             </div>
             <div class="header-controls">
-              <select id="unitFilter" class="select-filter">
+              <select id="unitFilter" class="select-filter" aria-label="Filter by course unit">
                 <option value="ALL">All Course Units</option>
               </select>
               <button id="sortBtn" class="btn btn-outline btn-sm" type="button">
@@ -228,7 +249,7 @@
       <div class="container footer-bottom-inner">
         <p class="copyright">&copy; 2026 Madimwa John Sande. All rights reserved.</p>
         <div class="footer-meta-tags">
-          <span class="tag">Release v2.4.0</span>
+          <span class="tag">Release v3.0.0</span>
           <span class="tag">Moi University Academic Resource</span>
         </div>
       </div>

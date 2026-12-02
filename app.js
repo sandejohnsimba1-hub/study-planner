@@ -1,12 +1,17 @@
 const TOPICS_KEY = "study_planner_topics_v3";
 const UNI_KEY = "study_planner_university_v3";
 const SESSIONS_KEY = "study_planner_sessions_v3";
+const THEME_KEY = "study_planner_theme_v1";
 
 let topics = JSON.parse(localStorage.getItem(TOPICS_KEY)) || [];
 let sessionsCompleted = Number(localStorage.getItem(SESSIONS_KEY)) || 0;
 let defaultSeconds = 25 * 60;
 let remainingSeconds = defaultSeconds;
 let timerInterval = null;
+
+const themeToggleBtn = document.getElementById("themeToggleBtn");
+const themeIcon = document.getElementById("themeIcon");
+const themeLabel = document.getElementById("themeLabel");
 
 const uniInput = document.getElementById("uniInput");
 const navUniBadge = document.getElementById("navUniBadge");
@@ -25,6 +30,10 @@ const topicInput = document.getElementById("topicInput");
 const dateInput = document.getElementById("dateInput");
 const confidenceInput = document.getElementById("confidenceInput");
 
+const exportCsvBtn = document.getElementById("exportCsvBtn");
+const exportJsonBtn = document.getElementById("exportJsonBtn");
+const importJsonInput = document.getElementById("importJsonInput");
+
 const unitFilter = document.getElementById("unitFilter");
 const topicList = document.getElementById("topicList");
 const statsText = document.getElementById("statsText");
@@ -32,6 +41,29 @@ const progressBar = document.getElementById("progressBar");
 const sessionsCount = document.getElementById("sessionsCount");
 const sortBtn = document.getElementById("sortBtn");
 const clearDoneBtn = document.getElementById("clearDoneBtn");
+
+function applyTheme(theme) {
+  const active = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", active);
+  localStorage.setItem(THEME_KEY, active);
+  if (active === "dark") {
+    themeIcon.textContent = "☀️";
+    themeLabel.textContent = "Light Mode";
+  } else {
+    themeIcon.textContent = "🌙";
+    themeLabel.textContent = "Dark Mode";
+  }
+}
+
+function initTheme() {
+  const saved = localStorage.getItem(THEME_KEY) || "dark";
+  applyTheme(saved);
+}
+
+themeToggleBtn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  applyTheme(current === "dark" ? "light" : "dark");
+});
 
 function initUniversity() {
   const savedUni = localStorage.getItem(UNI_KEY) || "Moi University";
@@ -119,6 +151,12 @@ resetBtn.addEventListener("click", resetTimer);
 
 function saveTopics() {
   localStorage.setItem(TOPICS_KEY, JSON.stringify(topics));
+}
+
+function confidenceLabel(level) {
+  if (level === 1) return "Low";
+  if (level === 2) return "Medium";
+  return "High";
 }
 
 function confidenceBadge(level) {
@@ -252,6 +290,75 @@ clearDoneBtn.addEventListener("click", () => {
   renderTopics();
 });
 
+function downloadFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+exportCsvBtn.addEventListener("click", () => {
+  if (topics.length === 0) {
+    alert("Add at least one revision topic before exporting.");
+    return;
+  }
+  const rows = [["Unit Code", "Topic", "Target Date", "Confidence", "Completed"]];
+  topics.forEach((t) => {
+    rows.push([
+      `"${t.unit.replaceAll('"', '""')}"`,
+      `"${t.topic.replaceAll('"', '""')}"`,
+      t.date,
+      confidenceLabel(t.confidence),
+      t.done ? "Yes" : "No",
+    ]);
+  });
+  downloadFile("study_planner_topics.csv", rows.map((r) => r.join(",")).join("\n"), "text/csv");
+});
+
+exportJsonBtn.addEventListener("click", () => {
+  const payload = {
+    university: uniInput.value.trim() || "Moi University",
+    sessionsCompleted,
+    topics,
+    exportedAt: new Date().toISOString(),
+  };
+  downloadFile("study_planner_backup.json", JSON.stringify(payload, null, 2), "application/json");
+});
+
+importJsonInput.addEventListener("change", (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result));
+      if (Array.isArray(data.topics)) {
+        topics = data.topics;
+        saveTopics();
+      }
+      if (typeof data.sessionsCompleted === "number") {
+        sessionsCompleted = data.sessionsCompleted;
+        localStorage.setItem(SESSIONS_KEY, String(sessionsCompleted));
+        renderSessions();
+      }
+      if (typeof data.university === "string" && data.university.trim()) {
+        uniInput.value = data.university;
+        applyUniversityName(data.university);
+      }
+      renderTopics();
+      alert("Backup restored successfully.");
+    } catch {
+      alert("Invalid backup JSON file.");
+    }
+    importJsonInput.value = "";
+  };
+  reader.readAsText(file);
+});
+
+initTheme();
 initUniversity();
 renderTimer();
 renderSessions();
