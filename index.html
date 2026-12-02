@@ -3,120 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Study & Revision Session Planner</title>
+  <title>Study &amp; Revision Session Planner | Academic Portal</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts for mature, modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand-block">
-        <div class="meta-pills">
-          <span class="pill">Published by: Madimwa John Sande</span>
-          <span class="pill">Date: December 2, 2026</span>
-        </div>
-        <h1>Study &amp; Revision Planner</h1>
-        <p>Organize units, prioritize topics by exam date &amp; confidence, and run focused study blocks.</p>
-        <div class="uni-bar">
-          <label class="uni-label" for="uniInput">University:</label>
-          <input type="text" id="uniInput" class="uni-input" value="Moi University" />
-          <span id="uniBadge" class="uni-badge">Moi University</span>
+  <!-- Navigation bar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-brand">
+        <svg class="nav-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </svg>
+        <span class="brand-text">Academic Study Portal</span>
+      </div>
+      <div class="nav-meta">
+        <span class="nav-date" id="navClock">December 2, 2026</span>
+        <span class="nav-badge" id="navUniBadge">Moi University</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Real Campus Image & Publisher Bio -->
+  <header class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="badge-tag">Academic Planning &amp; Productivity Tool</div>
+        <h1>Study &amp; Revision Session Planner</h1>
+        <p>Optimize your course units, prioritize critical exam topics based on deadlines and confidence level, and execute focused deep-work sessions.</p>
+        
+        <div class="uni-selector-box">
+          <label for="uniInput">Institution / University:</label>
+          <div class="uni-input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5zM6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            <input type="text" id="uniInput" value="Moi University" placeholder="Enter your University" />
+          </div>
         </div>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 220 140" class="study-svg">
-          <rect x="18" y="24" width="184" height="96" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-          <rect x="34" y="42" width="76" height="10" rx="5" fill="#38bdf8" opacity="0.85" />
-          <rect x="34" y="62" width="110" height="8" rx="4" fill="#64748b" />
-          <rect x="34" y="78" width="90" height="8" rx="4" fill="#475569" />
-          <circle cx="164" cy="72" r="22" fill="#0f172a" stroke="#34d399" stroke-width="3" />
-          <path d="M164 59v13l9 6" stroke="#34d399" stroke-width="3" stroke-linecap="round" fill="none" />
-        </svg>
+      <!-- Publisher Profile Card -->
+      <div class="profile-card">
+        <div class="profile-header">
+          <img src="my_file_977e6b_original.jpg" alt="Madimwa John Sande" class="profile-img" />
+          <div class="profile-info">
+            <span class="role-tag">Publisher &amp; Author</span>
+            <h3 class="profile-name">Madimwa John Sande</h3>
+            <p class="profile-title" id="profileUni">Moi University Student</p>
+          </div>
+        </div>
+        <div class="profile-meta">
+          <div class="meta-item">
+            <span class="meta-label">Status</span>
+            <span class="meta-value status-active">Active Planner</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Published</span>
+            <span class="meta-value">Dec 2, 2026</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="summary-strip">
-      <div class="stat-box">
-        <span class="stat-label">Completion Progress</span>
-        <div class="progress-track">
-          <div id="progressBar" class="progress-fill"></div>
+  <main class="container main-layout">
+    <!-- Quick Analytics Strip -->
+    <section class="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-icon progress-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
-        <span id="statsText" class="stats">0 topics total • 0 completed (0%)</span>
+        <div class="stat-data">
+          <span class="stat-title">Overall Progress</span>
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+          <span class="stat-desc" id="statsText">0 of 0 Topics Completed (0%)</span>
+        </div>
       </div>
-      <div class="stat-box compact-stat">
-        <span class="stat-label">Completed Focus Blocks</span>
-        <strong id="sessionsCount" class="big-num">0</strong>
+
+      <div class="stat-card compact">
+        <div class="stat-icon timer-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="stat-data">
+          <span class="stat-title">Completed Focus Blocks</span>
+          <span class="stat-number" id="sessionsCount">0</span>
+          <span class="stat-desc">Deep Work Sessions today</span>
+        </div>
       </div>
     </section>
 
-    <div class="grid">
-      <section class="card timer-card">
-        <h2>Focus Timer</h2>
-        <div class="timer-display" id="timerDisplay">25:00</div>
-        <div class="timer-controls">
-          <button id="startBtn" class="btn primary" type="button">Start</button>
-          <button id="pauseBtn" class="btn" type="button">Pause</button>
-          <button id="resetBtn" class="btn" type="button">Reset</button>
-        </div>
-        <div class="preset-row">
-          <button class="chip" data-minutes="25" type="button">25m Focus</button>
-          <button class="chip" data-minutes="45" type="button">45m Deep Work</button>
-          <button class="chip" data-minutes="5" type="button">5m Break</button>
-        </div>
-      </section>
+    <!-- Main App Workspace -->
+    <div class="app-workspace">
+      <!-- Left Column: Controls & Forms -->
+      <div class="workspace-sidebar">
+        <!-- Focus Timer Card -->
+        <section class="card widget-card">
+          <div class="widget-header">
+            <span class="widget-tag">Focus Engine</span>
+            <h2>Deep Work Timer</h2>
+          </div>
+          <div class="timer-wrapper">
+            <div class="timer-clock" id="timerDisplay">25:00</div>
+          </div>
+          <div class="timer-actions">
+            <button id="startBtn" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Start
+            </button>
+            <button id="pauseBtn" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              Pause
+            </button>
+            <button id="resetBtn" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              Reset
+            </button>
+          </div>
+          <div class="timer-presets">
+            <button class="chip" data-minutes="25">25m Pomodoro</button>
+            <button class="chip" data-minutes="45">45m Deep Session</button>
+            <button class="chip" data-minutes="5">5m Break</button>
+          </div>
+        </section>
 
-      <section class="card form-card">
-        <h2>Add Revision Topic</h2>
-        <form id="topicForm">
-          <div class="field">
-            <label for="unitInput">Course / Unit Code</label>
-            <input type="text" id="unitInput" placeholder="e.g., CSC 211" required />
+        <!-- Topic Entry Card -->
+        <section class="card widget-card">
+          <div class="widget-header">
+            <span class="widget-tag">Task Registry</span>
+            <h2>Add Revision Topic</h2>
           </div>
-          <div class="field">
-            <label for="topicInput">Topic Name</label>
-            <input type="text" id="topicInput" placeholder="e.g., Linked Lists & Pointers" required />
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="dateInput">Exam / Target Date</label>
-              <input type="date" id="dateInput" required />
+          <form id="topicForm">
+            <div class="form-group">
+              <label for="unitInput">Course / Unit Code</label>
+              <input type="text" id="unitCode" placeholder="e.g., CSC 211" required />
             </div>
-            <div class="field">
-              <label for="confidenceInput">Confidence Level</label>
-              <select id="confidenceInput">
-                <option value="1">Low (Heavy Review)</option>
-                <option value="2" selected>Medium (Practice)</option>
-                <option value="3">High (Quick Recap)</option>
+            <div class="form-group">
+              <label for="topicInput">Topic / Subject Matter</label>
+              <input type="text" id="topicInput" placeholder="e.g., Linked Lists &amp; Memory Allocation" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dateInput">Exam / Target Date</label>
+                <input type="date" id="dateInput" required />
+              </div>
+              <div class="form-group">
+                <label for="confidenceInput">Confidence Level</label>
+                <select id="confidenceInput">
+                  <option value="1">Low Confidence (Heavy Review)</option>
+                  <option value="2" selected>Medium Confidence (Practice)</option>
+                  <option value="3">High Confidence (Quick Recap)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Topic to Planner
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Right Column: Priority Queue -->
+      <div class="workspace-content">
+        <section class="card content-card">
+          <div class="content-header">
+            <div class="header-title">
+              <h2>Revision Priority Queue</h2>
+              <p>Topics ranked and ordered by deadline urgency and review requirements</p>
+            </div>
+            <div class="header-controls">
+              <select id="unitFilter" class="select-filter">
+                <option value="ALL">All Course Units</option>
               </select>
+              <button id="sortBtn" class="btn btn-outline btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                Sort Urgency
+              </button>
+              <button id="clearDoneBtn" class="btn btn-outline btn-sm danger-text">
+                Clear Completed
+              </button>
             </div>
           </div>
-          <button type="submit" class="btn primary full">Add to Planner</button>
-        </form>
-      </section>
 
-      <section class="card list-card">
-        <div class="list-header">
-          <h2>Priority Queue</h2>
-          <div class="filters">
-            <select id="unitFilter" class="filter-select" aria-label="Filter by unit">
-              <option value="ALL">All Units</option>
-            </select>
-            <button id="sortBtn" class="btn small" type="button">Sort by Urgency</button>
-            <button id="clearDoneBtn" class="btn small danger" type="button">Clear Completed</button>
-          </div>
-        </div>
-        <ul id="topicList" class="topic-list"></ul>
-      </section>
+          <ul id="topicList" class="topic-list"></ul>
+        </section>
+      </div>
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span><strong>Publisher:</strong> Madimwa John Sande</span>
-      <span id="footerUni"><strong>Institution:</strong> Moi University</span>
-      <span><strong>Published:</strong> December 2, 2026</span>
+  <!-- Mature Professional Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="brand-info">
+          <div class="nav-brand">
+            <svg class="nav-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <span class="brand-text">Academic Study Planner</span>
+          </div>
+          <p class="footer-desc">A professional student task management and focus application designed to optimize exam preparation, deadline management, and focused learning blocks.</p>
+        </div>
+      </div>
+      <div class="footer-credits">
+        <div class="credit-block">
+          <span class="credit-label">Publisher &amp; Author</span>
+          <span class="credit-val">Madimwa John Sande</span>
+        </div>
+        <div class="credit-block">
+          <span class="credit-label">Institution</span>
+          <span class="credit-val" id="footerUni">Moi University</span>
+        </div>
+        <div class="credit-block">
+          <span class="credit-label">Publication Date</span>
+          <span class="credit-val">December 2, 2026</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright">&copy; 2026 Madimwa John Sande. All rights reserved.</p>
+        <div class="footer-meta-tags">
+          <span class="tag">Release v2.4.0</span>
+          <span class="tag">Moi University Academic Resource</span>
+        </div>
+      </div>
     </div>
   </footer>
 

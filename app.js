@@ -1,6 +1,6 @@
-const TOPICS_KEY = "study_planner_topics_v2";
-const UNI_KEY = "study_planner_university_v1";
-const SESSIONS_KEY = "study_planner_sessions_v1";
+const TOPICS_KEY = "study_planner_topics_v3";
+const UNI_KEY = "study_planner_university_v3";
+const SESSIONS_KEY = "study_planner_sessions_v3";
 
 let topics = JSON.parse(localStorage.getItem(TOPICS_KEY)) || [];
 let sessionsCompleted = Number(localStorage.getItem(SESSIONS_KEY)) || 0;
@@ -9,7 +9,8 @@ let remainingSeconds = defaultSeconds;
 let timerInterval = null;
 
 const uniInput = document.getElementById("uniInput");
-const uniBadge = document.getElementById("uniBadge");
+const navUniBadge = document.getElementById("navUniBadge");
+const profileUni = document.getElementById("profileUni");
 const footerUni = document.getElementById("footerUni");
 
 const timerDisplay = document.getElementById("timerDisplay");
@@ -19,7 +20,7 @@ const resetBtn = document.getElementById("resetBtn");
 const chips = document.querySelectorAll(".chip");
 
 const topicForm = document.getElementById("topicForm");
-const unitInput = document.getElementById("unitInput");
+const unitCode = document.getElementById("unitCode");
 const topicInput = document.getElementById("topicInput");
 const dateInput = document.getElementById("dateInput");
 const confidenceInput = document.getElementById("confidenceInput");
@@ -40,8 +41,9 @@ function initUniversity() {
 
 function applyUniversityName(name) {
   const clean = name.trim() || "Moi University";
-  uniBadge.textContent = clean;
-  footerUni.innerHTML = `<strong>Institution:</strong> ${clean}`;
+  navUniBadge.textContent = clean;
+  profileUni.textContent = `${clean} Student`;
+  footerUni.textContent = clean;
   localStorage.setItem(UNI_KEY, clean);
 }
 
@@ -65,6 +67,10 @@ function renderSessions() {
 
 function startTimer() {
   if (timerInterval) return;
+  startBtn.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    Active
+  `;
   timerInterval = setInterval(() => {
     if (remainingSeconds > 0) {
       remainingSeconds -= 1;
@@ -75,7 +81,11 @@ function startTimer() {
       sessionsCompleted += 1;
       localStorage.setItem(SESSIONS_KEY, String(sessionsCompleted));
       renderSessions();
-      alert("Focus block complete! Take a short break.");
+      startBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Start
+      `;
+      alert("Deep Work session completed! Take a well-deserved break.");
     }
   }, 1000);
 }
@@ -83,6 +93,10 @@ function startTimer() {
 function pauseTimer() {
   clearInterval(timerInterval);
   timerInterval = null;
+  startBtn.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    Start
+  `;
 }
 
 function resetTimer() {
@@ -108,15 +122,15 @@ function saveTopics() {
 }
 
 function confidenceBadge(level) {
-  if (level === 1) return `<span class="badge low">Low Confidence</span>`;
-  if (level === 2) return `<span class="badge med">Medium Confidence</span>`;
-  return `<span class="badge high">High Confidence</span>`;
+  if (level === 1) return `<span class="badge badge-low">Low Confidence</span>`;
+  if (level === 2) return `<span class="badge badge-med">Medium Confidence</span>`;
+  return `<span class="badge badge-high">High Confidence</span>`;
 }
 
 function refreshUnitFilter() {
   const current = unitFilter.value;
   const units = [...new Set(topics.map((t) => t.unit))].sort();
-  unitFilter.innerHTML = `<option value="ALL">All Units</option>`;
+  unitFilter.innerHTML = `<option value="ALL">All Course Units</option>`;
   units.forEach((u) => {
     const opt = document.createElement("option");
     opt.value = u;
@@ -131,7 +145,7 @@ function renderSummary() {
   const completed = topics.filter((t) => t.done).length;
   const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
   progressBar.style.width = `${pct}%`;
-  statsText.textContent = `${total} topics total • ${completed} completed (${pct}%)`;
+  statsText.textContent = `${completed} of ${total} Topics Completed (${pct}%)`;
 }
 
 function renderTopics() {
@@ -146,7 +160,18 @@ function renderTopics() {
       : topics.filter((t) => t.unit === selectedUnit);
 
   if (visibleTopics.length === 0) {
-    topicList.innerHTML = `<li class="topic-item"><span>No revision topics match this view. Add one above.</span></li>`;
+    topicList.innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <p>No revision topics registered yet. Enter course details to populate queue.</p>
+      </div>
+    `;
     return;
   }
 
@@ -155,16 +180,20 @@ function renderTopics() {
     li.className = `topic-item${item.done ? " done" : ""}`;
     li.innerHTML = `
       <div class="topic-meta">
-        <strong>${item.unit}</strong>
-        <span>${item.topic}</span>
-        ${confidenceBadge(item.confidence)}
-        <span class="badge">Due: ${item.date}</span>
+        <div class="topic-title-row">
+          <span class="unit-badge">${item.unit}</span>
+          <span class="topic-text">${item.topic}</span>
+        </div>
+        <div class="topic-tags-row">
+          ${confidenceBadge(item.confidence)}
+          <span class="badge badge-date">Due: ${item.date}</span>
+        </div>
       </div>
       <div class="topic-actions">
-        <button class="btn small" type="button" data-action="toggle" data-id="${item.id}">
-          ${item.done ? "Undo" : "Done"}
+        <button class="btn btn-outline btn-sm" type="button" data-action="toggle" data-id="${item.id}">
+          ${item.done ? "Undo" : "Complete"}
         </button>
-        <button class="btn small danger" type="button" data-action="delete" data-id="${item.id}">
+        <button class="btn btn-outline btn-sm danger-text" type="button" data-action="delete" data-id="${item.id}">
           Delete
         </button>
       </div>
@@ -177,7 +206,7 @@ topicForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const newTopic = {
     id: Date.now(),
-    unit: unitInput.value.trim().toUpperCase(),
+    unit: unitCode.value.trim().toUpperCase(),
     topic: topicInput.value.trim(),
     date: dateInput.value,
     confidence: Number(confidenceInput.value),
@@ -187,6 +216,7 @@ topicForm.addEventListener("submit", (e) => {
   saveTopics();
   renderTopics();
   topicInput.value = "";
+  unitCode.value = "";
 });
 
 unitFilter.addEventListener("change", renderTopics);
